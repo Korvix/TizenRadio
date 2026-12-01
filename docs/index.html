@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Radio PL: lekka aplikacja z polskimi stacjami radiowymi na telewizory Samsung (Tizen).">
+<title>Radio PL na Samsung TV</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#b4b4b4;font:18px/1.6 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:56px 20px}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.1;margin:0;color:#f0a840}
+h2{color:#e8e8e8;margin:48px 0 8px}
+img{display:block;width:100%;height:auto;border:1px solid #222;border-radius:14px;margin:32px 0}
+a{color:#f0a840}
+.b{display:inline-block;margin:8px 12px 0 0;padding:12px 22px;border:2px solid #f0a840;border-radius:10px;text-decoration:none}
+.b:first-of-type{background:#f0a840;color:#000;font-weight:600}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{margin-top:64px;font-size:15px;color:#8a8a8a}
+</style>
+<main>
+  <h1>Radio PL</h1>
+  <p>24 polskie stacje na jednym ekranie telewizora Samsung. Szybki start, czarny ekran pod OLED, bez reklam i śledzenia.</p>
+  <a class="b" href="https://github.com/Korvix/RadioPL/releases/latest">Pobierz</a><a class="b" href="https://github.com/Korvix/RadioPL">Kod na GitHubie</a>
+  <img src="screen.png" width="1920" height="1080" alt="Ekran aplikacji: siatka 24 stacji radiowych na czarnym tle">
+  <h2>Jak działa</h2>
+  <ul>
+    <li>własny silnik odtwarza strumień od pierwszych danych</li>
+    <li>po awarii sam przechodzi na adres zapasowy</li>
+    <li>strzałki, CH +/− albo numer stacji</li>
+    <li>nie blokuje wygaszacza telewizora</li>
+  </ul>
+  <h2>Instalacja</h2>
+  <p>Aplikacji nie ma w sklepie Samsung. Paczka jest niepodpisana: przed instalacją trzeba ją podpisać własnym certyfikatem Samsung z DUID telewizora. Kroki są w <a href="https://github.com/Korvix/RadioPL#instalacja">README</a>.</p>
+  <footer>Projekt niezależny, niezwiązany z Samsungiem ani z nadawcami. Nazwy stacji należą do właścicieli. Kod: MIT.</footer>
+</main>
+</html>

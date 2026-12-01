@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://localhost/RadioPL" version="1.0.0" viewmodes="maximized">
+  <tizen:application id="kvRadioPL1.RadioPL" package="kvRadioPL1" required_version="9.0"/>
+  <tizen:profile name="tv-samsung"/>
+  <content src="index.html"/>
+  <name>Radio PL</name>
+  <icon src="icon.png"/>
+  <access origin="*" subdomains="true"/>
+  <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+</widget>

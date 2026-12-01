@@ -1,0 +1,27 @@
+// [nazwa, kolor, logo z img/ (puste = napis), adres główny, zapasowe...]. Maks. 24 (siatka 6x4).
+var STATIONS = [
+  ['RMF FM', '#ffcc00', 'rmf.png', 'https://rs101-krk.rmfstream.pl/rmf_fm', 'https://rs202-krk.rmfstream.pl/rmf_fm', 'https://rs201-krk.rmfstream.pl/rmf_fm'],
+  ['Radio ZET', '#e0103a', 'zet.png', 'https://zt01.cdn.eurozet.pl/zet-net.mp3', 'https://zt02.cdn.eurozet.pl/zet-net.mp3'],
+  ['Eska', '#ff7a00', 'eska.png', 'https://ic1.smcdn.pl/2380-1.mp3', 'https://waw.ic.smcdn.pl/2380-1.mp3'],
+  ['VOX FM', '#0a6cff', 'vox.png', 'https://ic1.smcdn.pl/3990-1.mp3', 'https://ic2.smcdn.pl/3990-1.mp3'],
+  ['TOK FM', '#5a50ff', 'tok.png', 'https://radiostream.pl/tuba10-1.mp3', 'https://radiostream.pl/tuba10-2.mp3'],
+  ['RMF24', '#ffcc00', 'rmf24.png', 'https://rs101-krk.rmfstream.pl/rmf_24', 'https://rs202-krk.rmfstream.pl/rmf_24'],
+  ['Jedynka', '#3f8cff', '', 'https://stream11.polskieradio.pl/pr1/pr1.sdp/playlist.m3u8', 'http://mp3.polskieradio.pl:8900/;'],
+  ['Dwójka', '#c79a4b', '', 'https://stream12.polskieradio.pl/pr2/pr2.sdp/playlist.m3u8', 'http://mp3.polskieradio.pl:8902/;'],
+  ['Trójka', '#d81b6b', 'pr3.png', 'https://stream13.polskieradio.pl/pr3/pr3.sdp/playlist.m3u8', 'http://mp3.polskieradio.pl:8904/;'],
+  ['Czwórka', '#7ccf3a', '', 'https://stream14.polskieradio.pl/pr4/pr4.sdp/playlist.m3u8', 'http://mp3.polskieradio.pl:8906/;'],
+  ['PR24', '#e0393e', '', 'https://stream15.polskieradio.pl/pr24/pr24.sdp/playlist.m3u8', 'http://stream3.polskieradio.pl:8080/;'],
+  ['Radio 357', '#d0d0d0', 'r357.png', 'https://stream.rcs.revma.com/ye5kghkgcm0uv', 'https://r.dcs.redcdn.pl/sc/o2/radio357/live/radio357_pr.livx?preroll=0'],
+  ['Nowy Świat', '#ff4a3d', 'rns.png', 'https://stream.nowyswiat.online/mp3', 'https://stream.rcs.revma.com/ypqt40u0x1zuv'],
+  ['Antyradio', '#e02020', 'anty.png', 'https://an01.cdn.eurozet.pl/ant-waw.mp3', 'https://an.cdn.eurozet.pl/ant-web.mp3'],
+  ['Eska Rock', '#e0302a', 'erock.png', 'https://n05-eu2.rcs.revma.com/1nnezw8qz7zuv', 'https://ic1.smcdn.pl/5380-1.mp3'],
+  ['Rockserwis', '#8fbf4a', 'rockserwis.ico', 'http://stream9.nadaje.com:8002/live'],
+  ['RMF Classic Rock', '#ff8a1f', '', 'https://rs201-krk.rmfstream.pl/rmf_classic_rock', 'https://rs101-krk.rmfstream.pl/rmf_classic_rock'],
+  ['Złote Przeboje', '#ff3d00', 'zlote.png', 'https://radiostream.pl/tuba9-1.mp3', 'https://radiostream.pl/tuba8904-1.mp3'],
+  ['Meloradio', '#3fb6e0', '', 'https://ml01.cdn.eurozet.pl/mel-net.mp3', 'https://r.dcs.redcdn.pl/sc/o2/Eurozet/live/meloradio.livx?audio=5'],
+  ['Chillizet', '#c026c0', 'chilli.svg', 'https://ch.cdn.eurozet.pl/chi-net.mp3', 'https://r.dcs.redcdn.pl/sc/o2/Eurozet/live/chillizet.livx?audio=5'],
+  ['RMF Classic', '#b0b0b0', 'classic.png', 'https://rs101-krk.rmfstream.pl/rmf_classic', 'https://rs202-krk.rmfstream.pl/rmf_classic'],
+  ['RMF MAXX', '#e6007e', 'maxx.png', 'https://rs101-krk.rmfstream.pl/rmf_maxxx', 'https://rs202-krk.rmfstream.pl/RMFMAXXX48'],
+  ['Radio Plus', '#f03a2a', 'plus.png', 'https://pl02.cdn.eurozet.pl/plu-waw.mp3'],
+  ['Radio Pogoda', '#f0b41a', 'pogoda.png', 'https://radiostream.pl/tuba138-1.mp3']
+];

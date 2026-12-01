@@ -1,0 +1,8 @@
+dist/
+*.wgt
+*.p12
+*.crt
+*.pwd
+*.pri
+# Loga stacji to cudze znaki towarowe: tylko lokalnie.
+app/img/

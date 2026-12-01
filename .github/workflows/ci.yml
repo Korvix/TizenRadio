@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node test.js
+      - run: xmllint --noout --nonet app/config.xml
+      - name: Paczka bez podpisu
+        run: mkdir dist && cd app && zip -rX ../dist/RadioPL-unsigned.wgt .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RadioPL-unsigned
+          path: dist/RadioPL-unsigned.wgt
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag musi zgadzać się z config.xml
+        run: grep -q "version=\"${GITHUB_REF_NAME#v}\" viewmodes" app/config.xml
+      - uses: actions/download-artifact@v8
+        with:
+          name: RadioPL-unsigned
+          path: dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/RadioPL-unsigned.wgt --verify-tag --generate-notes --title "Radio PL ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ github.token }}
