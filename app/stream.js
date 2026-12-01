@@ -198,5 +198,4 @@ else (function () {
     return { stop: stop, ahead: ahead };
   };
   window.suspendAudio = function () { if (active) suspendLater(active); };
-  window.resumeAudio = function () { if (active) wake(active); };
 })();

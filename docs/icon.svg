@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 423">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="#2c1240"/><stop offset=".6" stop-color="#110a20"/><stop offset="1" stop-color="#05040a"/></radialGradient>
+    <linearGradient id="c" gradientUnits="userSpaceOnUse" x1="66" y1="330" x2="446" y2="90"><stop offset="0" stop-color="#ffb52e"/><stop offset=".5" stop-color="#ff3d77"/><stop offset="1" stop-color="#8b5cff"/></linearGradient>
+    <filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+    <!-- Fala dźwięku, której środkowy słupek z daszkiem tworzy literę T -->
+    <g id="m" fill="none" stroke="url(#c)" stroke-width="34" stroke-linecap="round">
+      <path d="M176 108H336M256 108V326"/>
+      <path d="M196 190V268M316 190V268" />
+      <path d="M136 168V290M376 168V290" />
+      <path d="M76 204V254M436 204V254" />
+    </g>
+  </defs>
+  <rect width="512" height="423" fill="url(#bg)"/>
+  <use href="#m" filter="url(#g)" opacity=".55"/>
+  <use href="#m"/>
+</svg>

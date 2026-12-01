@@ -55,7 +55,7 @@ else (function () {
   }
   // Zrywa połączenie, zamiast zostawiać stary bufor.
   function drop() {
-    clearTimeout(tRetry); clearTimeout(tZap);
+    clearTimeout(tRetry); clearTimeout(tZap); tZap = 0;
     if (stream) { stream.stop(); stream = null; }
   }
   function live() { round = 0; status('Na żywo', true); }
@@ -131,9 +131,17 @@ else (function () {
     else return;
     e.preventDefault();
   });
-  // Ukrycia nie traktujemy jako końca: może je wywołać systemowy wygaszacz, a radio ma grać dalej.
+  // Zmierzone na TV (Tizen 10): wygaszacz odbiera tylko fokus i aplikacja zostaje "visible", więc radio gra.
+  // "hidden" oznacza Home albo inną aplikację. Nie da się ich odróżnić, więc milkniemy od razu,
+  // żeby nie grać razem np. z YouTube. Po powrocie wracamy do stacji na żywo.
+  var resume = false;
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && playing) resumeAudio();
+    if (document.hidden) {
+      resume = playing || !!tZap;
+      clearTimeout(tDigit);
+      digits = '';
+      if (resume) stop();
+    } else if (resume) { resume = false; play(cur); }
   });
   if (window.tizen) try {
     tizen.tvinputdevice.registerKeyBatch(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'ChannelUp', 'ChannelDown', 'MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop']);
@@ -144,6 +152,8 @@ else (function () {
     play: play, stop: stop,
     state: function () { return { cur: cur, focus: focus, playing: playing, mirror: mirror, ahead: stream ? +stream.ahead().toFixed(1) : null, status: ui.status.textContent }; }
   };
+  // Wersja z zainstalowanego pakietu, nie z kodu: pokazuje, czy aktualizacja naprawdę weszła.
+  try { $('version').textContent = 'v' + tizen.application.getAppInfo().version; } catch (e) {}
   setFocus(cur);
   tick();
   play(cur);

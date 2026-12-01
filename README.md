@@ -11,6 +11,7 @@ Szybkie, lekkie radio internetowe na telewizory Samsung (Tizen). Bez bibliotek, 
 - automatyczne przejście na adres zapasowy po awarii strumienia
 - czarne tło i przygaszone elementy pod OLED
 - nie blokuje systemowego wygaszacza
+- gra pod wygaszaczem, milknie po Home i wraca na żywo po powrocie
 
 ## Sterowanie
 
@@ -33,10 +34,11 @@ Aplikacji nie ma w sklepie Samsung. Plik z [wydań](https://github.com/Korvix/Ti
 
 ```powershell
 ./build.ps1 -SignProfile nazwa_profilu
-tz install -e IP_TELEWIZORA:26101 -p dist/TizenRadio.wgt
+sdb connect IP_TELEWIZORA
+./install.ps1 -Target IP_TELEWIZORA:26101
 ```
 
-Sprawdzone na emulatorze Tizen 10.0. Na telewizorze aplikacja nie była jeszcze testowana.
+Sprawdzone na emulatorze i telewizorze S85F (Tizen 10.0).
 
 ## Rozwój
 
@@ -51,7 +53,7 @@ Najważniejsza zasada: każda nowość musi zachować szybki start i płynność
 
 - ulubione stacje
 - warianty stacji (np. różne rozgłośnie Eski)
-- stacje z innych krajów
+- stacje z innych krajów (w tym z Japonii)
 - wyszukiwanie w otwartym katalogu Radio Browser
 
 ## Bezpieczeństwo
