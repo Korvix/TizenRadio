@@ -1,8 +1,8 @@
-# Radio PL
+# Tizen Radio
 
-Lekka, jednoekranowa aplikacja z polskimi stacjami radiowymi na telewizory Samsung (Tizen). Bez bibliotek, kont i własnej analityki.
+Szybkie, lekkie radio internetowe na telewizory Samsung (Tizen). Bez bibliotek, kont i własnej analityki. Obecna wersja zawiera 24 polskie stacje.
 
-![Radio PL](docs/screen.png)
+![Tizen Radio](docs/screen.png)
 
 ## Funkcje
 
@@ -25,7 +25,7 @@ Lekka, jednoekranowa aplikacja z polskimi stacjami radiowymi na telewizory Samsu
 
 ## Instalacja
 
-Aplikacji nie ma w sklepie Samsung. Plik z [wydań](https://github.com/Korvix/RadioPL/releases) jest **niepodpisany**: telewizor przyjmie go dopiero po podpisaniu własnym certyfikatem Samsung z DUID Twojego TV.
+Aplikacji nie ma w sklepie Samsung. Plik z [wydań](https://github.com/Korvix/TizenRadio/releases) jest **niepodpisany**: telewizor przyjmie go dopiero po podpisaniu własnym certyfikatem Samsung z DUID Twojego TV.
 
 1. Włącz Developer Mode w TV i wpisz IP komputera.
 2. W VS Code zainstaluj rozszerzenie *Tizen* i utwórz certyfikat **Samsung** (nie Tizen) z DUID telewizora.
@@ -33,10 +33,10 @@ Aplikacji nie ma w sklepie Samsung. Plik z [wydań](https://github.com/Korvix/Ra
 
 ```powershell
 ./build.ps1 -SignProfile nazwa_profilu
-tz install -e IP_TELEWIZORA:26101 -p dist/RadioPL.wgt
+tz install -e IP_TELEWIZORA:26101 -p dist/TizenRadio.wgt
 ```
 
-Sprawdzone na emulatorze Tizen 10.0. Na telewizorze wersja 1.0.0 nie była jeszcze testowana.
+Sprawdzone na emulatorze Tizen 10.0. Na telewizorze aplikacja nie była jeszcze testowana.
 
 ## Rozwój
 
@@ -44,6 +44,19 @@ Sprawdzone na emulatorze Tizen 10.0. Na telewizorze wersja 1.0.0 nie była jeszc
 - testy: `node test.js`
 - wydanie: zmień `version` w `app/config.xml` i wypchnij tag `vX.Y.Z`
 - loga: adresy w `app/stations.js`, wczytywane w locie; gdy się nie uda, kafelek pokazuje nazwę
+
+## Plany
+
+Najważniejsza zasada: każda nowość musi zachować szybki start i płynność.
+
+- ulubione stacje
+- warianty stacji (np. różne rozgłośnie Eski)
+- stacje z innych krajów
+- wyszukiwanie w otwartym katalogu Radio Browser
+
+## Bezpieczeństwo
+
+Polityka CSP w `app/index.html` pozwala łączyć się tylko przez HTTPS z wymienionymi serwerami, także po przekierowaniu. Nowa stacja wymaga dopisania tam swojego serwera; pilnuje tego `test.js`.
 
 ## Zastrzeżenia
 

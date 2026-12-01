@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://localhost/RadioPL" version="1.0.0" viewmodes="maximized">
-  <tizen:application id="kvRadioPL1.RadioPL" package="kvRadioPL1" required_version="9.0"/>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://localhost/TizenRadio" version="1.0.1" viewmodes="maximized">
+  <tizen:application id="kvTznRadio.TizenRadio" package="kvTznRadio" required_version="9.0"/>
   <tizen:profile name="tv-samsung"/>
   <content src="index.html"/>
-  <name>Radio PL</name>
+  <name>Tizen Radio</name>
   <icon src="icon.png"/>
   <access origin="*" subdomains="true"/>
   <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>

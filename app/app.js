@@ -41,7 +41,11 @@ else (function () {
   $('grid').append.apply($('grid'), tiles);
 
   function status(t, live) { ui.status.textContent = t; document.body.className = live ? 'live' : ''; }
-  function setFocus(i) { tiles[focus].classList.remove('focus'); focus = i; tiles[i].classList.add('focus'); }
+  function setFocus(i) {
+    tiles[focus].classList.remove('focus');
+    focus = i;
+    tiles[i].classList.add('focus');
+  }
   function select(i) {
     tiles[cur].classList.remove('play');
     cur = i;

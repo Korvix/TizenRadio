@@ -18,4 +18,15 @@ a.equal(parsePlaylist('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nx.m3u8').variant,
 a.throws(() => parsePlaylist('<html>')); a.throws(() => parsePlaylist('#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="k"\n'));
 a.equal(sameOrigin('b/c.aac', 'https://x.pl/a/p.m3u8'), 'https://x.pl/a/b/c.aac');
 for (const bad of ['http://192.168.0.1/', '//zly.pl/a', 'http://x.pl/a']) a.throws(() => sameOrigin(bad, 'https://x.pl/a/p.m3u8'));
+// Każdy adres: HTTPS i dopuszczony przez CSP.
+const fs = require('fs'), path = require('path'), read = f => fs.readFileSync(path.join(__dirname, 'app', f), 'utf8');
+const STATIONS = new Function(read('stations.js') + '; return STATIONS;')();
+const csp = Object.fromEntries(read('index.html').match(/Content-Security-Policy" content="([^"]+)"/)[1].split('; ').map(d => [d.split(' ')[0], d.split(' ').slice(1)]));
+const allowed = (u, rule) => csp[rule].some(h => h.startsWith('https://*.') ? new URL(u).protocol === 'https:' && !new URL(u).port && new URL(u).hostname.endsWith(h.slice(9)) : new URL(u).origin === h);
+a.ok(!allowed('http://ic1.smcdn.pl/', 'connect-src') && !allowed('https://192.168.0.1/', 'connect-src') && !allowed('https://zlysmcdn.pl/', 'connect-src'));
+for (const [name, , logo, ...urls] of STATIONS) {
+  a.ok(urls.length, name);
+  if (logo) a.ok(allowed(logo, 'img-src'), name + ' ' + logo);
+  for (const u of urls) a.ok(allowed(u, 'connect-src'), name + ' ' + u);
+}
 console.log('OK');
