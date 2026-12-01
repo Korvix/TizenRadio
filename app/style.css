@@ -2,14 +2,14 @@
 *{box-sizing:border-box;margin:0}
 body{width:1920px;height:1080px;overflow:hidden;background:#000;color:#8a8a8a;font:30px sans-serif}
 #glow{position:absolute;left:-300px;top:-500px;width:1500px;height:1000px;opacity:.22;background:radial-gradient(closest-side,var(--c,#333),transparent)}
-#ui{position:absolute;inset:0;padding:48px 80px 32px;display:flex;flex-direction:column}
+#ui{position:absolute;left:0;top:0;width:1920px;height:1080px;/* stała wysokość: klawiatura TV zmniejsza okno */padding:48px 80px 32px;display:flex;flex-direction:column}
 header{display:grid;grid-template-columns:auto 1fr auto;column-gap:32px;height:140px}
-h1{font-size:68px;line-height:80px;color:#d0d0d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#side{grid-row:1/3;text-align:right}
+h1{grid-area:1/2;font-size:68px;line-height:80px;color:#d0d0d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side{grid-area:1/3/3/4;text-align:right}
 #clock{display:block;font-size:56px;line-height:80px}
 #version{font-size:24px;color:#6a6a6a}
-#status{grid-column:2}
-#eq{grid-row:1/3;display:flex;gap:8px;align-items:flex-end;width:76px;height:112px;opacity:.25}
+#status{grid-area:2/2}
+#eq{grid-area:1/1/3/2;display:flex;gap:8px;align-items:flex-end;width:76px;height:112px;opacity:.25}
 #eq i{flex:1;height:100%;border-radius:4px;background:var(--c,#888);transform:scaleY(.12);transform-origin:bottom}
 .live #eq{opacity:.85}
 /* Kilka sekund po starcie stacji i stop: ciągła animacja zbijała emulator z 58 do 23 kl./s. */
@@ -18,12 +18,25 @@ h1{font-size:68px;line-height:80px;color:#d0d0d0;white-space:nowrap;overflow:hid
 .live #eq i:nth-child(3){transform:scaleY(.65);animation-duration:.6s}
 .live #eq i:nth-child(4){transform:scaleY(.3);animation-duration:.47s}
 @keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
-#grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:24px;padding:24px 0}
-.s{position:relative;border-radius:18px;background:#0c0c0e;transition:transform .12s ease-out}
+/* Okno listy: 4 wiersze, z marginesem na poświatę. */
+#view{position:relative;flex:1;margin:0 -80px;overflow:hidden}
+#list{position:absolute;left:80px;right:80px;top:24px;transition:transform .15s ease-out}
+.row{position:absolute;left:0;right:0}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;grid-auto-rows:177px}
+.head{height:56px;line-height:48px;font-size:32px;color:#b0b0b0}
+.bar{display:flex;gap:24px;height:72px}
+.bar>*{height:72px;border:3px solid #262626;border-radius:16px;background:#0c0c0e;color:#9a9a9a;font:30px sans-serif;padding:0 28px;line-height:64px;outline:none}
+.bar input{width:868px}
+.bar .on{color:#f0a840;border-color:#5a3c12}
+.bar .focus{border-color:#e8e8e8;color:#fff}
+#toast{position:absolute;left:50%;bottom:90px;padding:16px 40px;border-radius:40px;background:#1c1c20;color:#f0f0f0;font-size:32px;opacity:0;transform:translate(-50%,20px);transition:opacity .15s,transform .15s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.s{position:relative;contain:layout style;border-radius:18px;background:#0c0c0e;transition:transform .12s ease-out}
 .s img,.s b{position:absolute;left:20px;right:20px;top:16px;height:112px;width:calc(100% - 40px);opacity:.6;transition:opacity .12s}
 .s img{object-fit:contain}
-.s b{display:flex;align-items:center;justify-content:center;text-align:center;font-size:38px;line-height:40px;color:var(--c)}
-.s span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:24px;color:#6a6a6a;white-space:nowrap}
+.s b{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;overflow-wrap:anywhere;font-size:38px;line-height:40px;color:var(--c)}
+.s.long b{font-size:28px;line-height:32px}
+.s span{position:absolute;left:6px;right:6px;overflow:hidden;text-overflow:ellipsis;bottom:12px;text-align:center;font-size:24px;color:#6a6a6a;white-space:nowrap}
 /* Poświata gotowa z góry, przełączana samym opacity. */
 .s::before{content:"";position:absolute;inset:0;border-radius:18px;border:4px solid var(--c);box-shadow:0 0 36px var(--c);opacity:0;transition:opacity .12s}
 .s.play::before{opacity:.4}

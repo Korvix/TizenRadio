@@ -1,12 +1,15 @@
 # Tizen Radio
 
-Szybkie, lekkie radio internetowe na telewizory Samsung (Tizen). Bez bibliotek, kont i własnej analityki. Obecna wersja zawiera 24 polskie stacje.
+Szybkie, lekkie radio internetowe na telewizory Samsung (Tizen). Bez bibliotek, kont i własnej analityki. Ponad 480 sprawdzonych stacji z Polski i Japonii, ulubione i wyszukiwarka.
 
 ![Tizen Radio](docs/screen.png)
 
 ## Funkcje
 
-- 24 stacje na jednym ekranie, ostatnia włącza się sama
+- ulubione na pierwszym ekranie, ostatnia stacja włącza się sama
+- katalog w aplikacji, pogrupowany w sieci, bez czekania na pobranie
+- wyszukiwarka niewrażliwa na polskie znaki
+- w DOM tylko widoczne wiersze, loga dopiero po zatrzymaniu przewijania
 - strumień od pierwszych danych: `fetch` → WebCodecs → Web Audio (MP3, AAC, HLS z segmentami AAC)
 - automatyczne przejście na adres zapasowy po awarii strumienia
 - czarne tło i przygaszone elementy pod OLED
@@ -19,10 +22,12 @@ Szybkie, lekkie radio internetowe na telewizory Samsung (Tizen). Bez bibliotek, 
 |---|---|
 | Strzałki | wybór stacji |
 | OK | graj / zatrzymaj |
-| CH + / − | następna / poprzednia |
-| 0–9 | numer stacji |
+| Przytrzymanie OK | dodaj / usuń ulubioną |
+| W górę od ulubionych | wyszukiwarka i kraje |
+| CH + / − | następna / poprzednia ulubiona |
+| 0–9 | numer ulubionej |
 | Play / Pauza | pauza i wznowienie |
-| Wstecz | wyjście |
+| Wstecz | wyczyść wyszukiwanie / na górę / wyjście |
 
 ## Instalacja
 
@@ -42,7 +47,8 @@ Sprawdzone na emulatorze i telewizorze S85F (Tizen 10.0).
 
 ## Rozwój
 
-- stacje: `app/stations.js`
+- stacje startowe: `app/stations.js`
+- katalog: `node tools/build-catalog.js` (sprawdza każdą stację i aktualizuje CSP)
 - testy: `node test.js`
 - wydanie: zmień `version` w `app/config.xml` i wypchnij tag `vX.Y.Z`
 - loga: adresy w `app/stations.js`, wczytywane w locie; gdy się nie uda, kafelek pokazuje nazwę
@@ -51,10 +57,8 @@ Sprawdzone na emulatorze i telewizorze S85F (Tizen 10.0).
 
 Najważniejsza zasada: każda nowość musi zachować szybki start i płynność.
 
-- ulubione stacje
-- warianty stacji (np. różne rozgłośnie Eski)
-- stacje z innych krajów (w tym z Japonii)
-- wyszukiwanie w otwartym katalogu Radio Browser
+- odporność na wolne połączenia (równoległa próba adresu zapasowego)
+- kolejne kraje
 
 ## Bezpieczeństwo
 
