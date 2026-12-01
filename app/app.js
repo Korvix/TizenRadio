@@ -25,11 +25,13 @@ else (function () {
     var d = document.createElement('div'), l = document.createElement(s[2] ? 'img' : 'b'), t = document.createElement('span');
     d.className = 's';
     d.style.setProperty('--c', s[1]);
-    // Loga nie są częścią repozytorium (cudze znaki): bez pliku zostaje napis.
+    // Loga wczytujemy z serwerów stacji (cudze znaki, nie ma ich w repozytorium); bez nich zostaje napis.
     if (s[2]) {
       l.alt = '';
       l.onerror = function () { var b = document.createElement('b'); b.textContent = s[0]; l.replaceWith(b); };
-      l.src = 'img/' + s[2];
+      l.referrerPolicy = 'no-referrer';
+      l.decoding = 'async';
+      l.src = s[2];
     } else l.textContent = s[0];
     t.textContent = (i + 1) + '  ' + s[0];
     d.append(l, t);

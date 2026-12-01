@@ -1,6 +1,6 @@
 # Radio PL
 
-Lekka, jednoekranowa aplikacja z polskimi stacjami radiowymi na telewizory Samsung (Tizen). Bez bibliotek, bez reklam, bez kont i bez śledzenia.
+Lekka, jednoekranowa aplikacja z polskimi stacjami radiowymi na telewizory Samsung (Tizen). Bez bibliotek, kont i własnej analityki.
 
 ![Radio PL](docs/screen.png)
 
@@ -43,10 +43,10 @@ Sprawdzone na emulatorze Tizen 10.0. Na telewizorze wersja 1.0.0 nie była jeszc
 - stacje: `app/stations.js`
 - testy: `node test.js`
 - wydanie: zmień `version` w `app/config.xml` i wypchnij tag `vX.Y.Z`
-- własne loga: `app/img/` (nazwy plików w `app/stations.js`); bez nich kafelki pokazują nazwę
+- loga: adresy w `app/stations.js`, wczytywane w locie; gdy się nie uda, kafelek pokazuje nazwę
 
 ## Zastrzeżenia
 
-Projekt niezależny, niezwiązany z Samsungiem ani z nadawcami. Aplikacja łączy się wprost z ich serwerami i niczego nie retransmituje. Nazwy i znaki stacji należą do właścicieli; loga nie są częścią repozytorium. Część adresów pochodzi z katalogu [Radio Browser](https://www.radio-browser.info/).
+Projekt niezależny, niezwiązany z Samsungiem ani z nadawcami. Aplikacja łączy się wprost z ich serwerami i niczego nie retransmituje. Nazwy i znaki stacji należą do właścicieli; loga nie są częścią repozytorium, aplikacja wczytuje je przy starcie z serwerów stacji i katalogów (te serwery widzą Twój adres IP). Część adresów pochodzi z katalogu [Radio Browser](https://www.radio-browser.info/).
 
 Kod na licencji [MIT](LICENSE).

@@ -48,9 +48,16 @@ function parsePlaylist(text) {
   return { seq: Number((text.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/) || [0, 0])[1]), target: Number((text.match(/#EXT-X-TARGETDURATION:(\d+)/) || [0, 10])[1]), segs: uris };
 }
 
-if (typeof document === 'undefined') module.exports = { frameAt: frameAt, splitFrames: splitFrames, id3Length: id3Length, parsePlaylist: parsePlaylist };
+// Adres z playlisty: tylko ten sam serwer i protokół, żeby nie skierowała aplikacji np. w sieć domową.
+function sameOrigin(uri, base) {
+  var u = new URL(uri, base);
+  if (u.origin !== new URL(base).origin) throw new Error('obcy adres w playliście');
+  return u.href;
+}
+
+if (typeof document === 'undefined') module.exports = { sameOrigin: sameOrigin, frameAt: frameAt, splitFrames: splitFrames, id3Length: id3Length, parsePlaylist: parsePlaylist };
 else (function () {
-  var LEAD = 0.12, REBUFFER = 1, BATCH = 4, MAX_AHEAD = 30, NO_DATA_MS = 8000, DRAIN_MS = 2000, FADE = 0.03;
+  var LEAD = 0.12, REBUFFER = 1, BATCH = 4, MAX_AHEAD = 30, MAX_QUEUE = 200, NO_DATA_MS = 8000, DRAIN_MS = 2000, FADE = 0.03;
   var contexts = {}, active = null;
   // Usypiamy dopiero po odegraniu ciszy: natychmiastowe suspend() zostawia w buforze wyjścia
   // końcówkę starej stacji, która odzywa się przy następnym wybudzeniu.
@@ -134,8 +141,8 @@ else (function () {
         ts += 20000;
       });
     }
-    function get(u) {
-      return fetch(u, { signal: abort.signal, cache: 'no-store' }).then(function (r) {
+    function get(u, redirect) {
+      return fetch(u, { signal: abort.signal, cache: 'no-store', redirect: redirect || 'follow' }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r;
       });
@@ -160,19 +167,19 @@ else (function () {
         }
         if (skip) { var k = Math.min(skip, b.length); skip -= k; b = b.subarray(k); }
         if (b.length) feed(b);
-        while (!dead && ahead() > MAX_AHEAD) { await wait(500); lastData = Date.now(); }
+        while (!dead && (ahead() > MAX_AHEAD || decoder && decoder.decodeQueueSize > MAX_QUEUE)) { await wait(ahead() > MAX_AHEAD ? 500 : 20); lastData = Date.now(); }
       }
     }
     async function hls() {
-      var u = url, p = parsePlaylist(await (await get(u)).text()), next = -1;
-      if (p.variant) { u = new URL(p.variant, u).href; p = parsePlaylist(await (await get(u)).text()); }
+      var u = url, p = parsePlaylist(await (await get(u, 'error')).text()), next = -1;
+      if (p.variant) { u = sameOrigin(p.variant, u); p = parsePlaylist(await (await get(u, 'error')).text()); }
       while (!dead) {
         // Start od przedostatniego segmentu: zapas na czas do pojawienia się kolejnego.
         if (next < 0) next = p.seq + Math.max(0, p.segs.length - 2);
         if (next < p.seq || next > p.seq + p.segs.length) next = p.seq; // wypadliśmy z okna albo serwer zaczął od nowa
-        for (; !dead && next < p.seq + p.segs.length; next++) await pump(await get(new URL(p.segs[next - p.seq], u).href), true);
+        for (; !dead && next < p.seq + p.segs.length; next++) await pump(await get(sameOrigin(p.segs[next - p.seq], u), 'error'), true);
         await wait(p.target * 250);
-        if (!dead) p = parsePlaylist(await (await get(u)).text());
+        if (!dead) p = parsePlaylist(await (await get(u, 'error')).text());
       }
     }
     async function run() {

@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: node test.js
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq libxml2-utils
       - run: xmllint --noout --nonet app/config.xml
       - name: Paczka bez podpisu
         run: mkdir dist && cd app && zip -rX ../dist/RadioPL-unsigned.wgt .
