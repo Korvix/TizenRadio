@@ -57,7 +57,7 @@ function sameOrigin(uri, base) {
 
 if (typeof document === 'undefined') module.exports = { sameOrigin: sameOrigin, frameAt: frameAt, splitFrames: splitFrames, id3Length: id3Length, parsePlaylist: parsePlaylist };
 else (function () {
-  var LEAD = 0.12, REBUFFER = 1, BATCH = 4, MAX_AHEAD = 30, MAX_QUEUE = 200, NO_DATA_MS = 8000, DRAIN_MS = 2000, FADE = 0.03;
+  var LEAD = 0.12, REBUFFER = 1, BATCH = 4, MAX_AHEAD = 30, MAX_QUEUE = 200, NO_DATA_MS = 8000, DRAIN_MS = 2000, FADE = 0.03, STUCK_MS = 4000;
   var contexts = {}, active = null;
   // Usypiamy dopiero po odegraniu ciszy: natychmiastowe suspend() zostawia w buforze wyjścia
   // końcówkę starej stacji, która odzywa się przy następnym wybudzeniu.
@@ -66,6 +66,12 @@ else (function () {
     c.drain = setTimeout(function () { c.suspend(); }, DRAIN_MS);
   }
   function wake(c) { clearTimeout(c.drain); if (c.state !== 'running') c.resume(); }
+  // Wyjście, które system zatrzymał na dobre: następne połączenie dostanie nowe.
+  function retire(c) {
+    if (contexts[c.sampleRate] === c) delete contexts[c.sampleRate];
+    if (active === c) active = null;
+    c.close().catch(function () {});
+  }
   // Kontekst w częstotliwości stacji: jedno ciągłe przepróbkowanie na wyjściu, bez trzasków na łączeniach.
   function context(rate) {
     if (active && active.sampleRate !== rate) suspendLater(active);
@@ -76,7 +82,7 @@ else (function () {
   // on: {playing, waiting, fail}. Zwraca {stop, ahead}.
   window.playStream = function (url, on) {
     var dead = false, abort = new AbortController(), rest = new Uint8Array(0), decoder, ctx, gain;
-    var at = 0, nodes = new Set(), batch = [], ts = 0, lastData = Date.now(), garbage = 0, ended = false, sounding = false;
+    var at = 0, nodes = new Set(), batch = [], ts = 0, lastData = Date.now(), garbage = 0, ended = false, sounding = false, clock = -1, frozen = 0;
     function ahead() { return ctx ? at - ctx.currentTime : 0; }
     function stop() {
       if (dead) return;
@@ -189,7 +195,16 @@ else (function () {
       ended = true;
     }
     // Po zerwaniu dogrywa bufor i dopiero wtedy zgłasza awarię.
+    // Zgłoszone z TV: aplikacja pokazywała "Na żywo", a dźwięku nie było. Dane płynęły, ale system
+    // zatrzymał wyjście audio (np. przy Daily Board), więc zegar dźwięku stoi. Najpierw wznawiamy,
+    // a gdy to nie pomoże, łączymy od nowa na świeżym wyjściu.
     var timer = setInterval(function () {
+      if (ctx && sounding) {
+        var t = ctx.currentTime;
+        if (t !== clock) { clock = t; frozen = 0; }
+        else if ((frozen += 500) >= STUCK_MS) { retire(ctx); return end('fail'); }
+        else if (ctx.state !== 'running') ctx.resume();
+      }
       if (ahead() > 0.3) return;
       if (ended || Date.now() - lastData > NO_DATA_MS) end('fail');
       else if (sounding && ahead() < 0) { sounding = false; on.waiting(); }
